@@ -1,0 +1,54 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: nativeoffice
+          POSTGRES_PASSWORD: nativeoffice
+          POSTGRES_DB: nativeoffice
+        ports: ["5432:5432"]
+        options: >-
+          --health-cmd "pg_isready -U nativeoffice"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 10
+      redis:
+        image: redis:7-alpine
+        ports: ["6379:6379"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+      - uses: actions/setup-go@v5
+        with:
+          go-version: "1.22"
+      - run: pnpm install
+      - run: pnpm --filter @nativeoffice/protocol build
+      - run: pnpm --filter @nativeoffice/shared build
+      - run: pnpm --filter @nativeoffice/config build
+      - run: pnpm --filter @nativeoffice/protocol test
+      - run: pnpm --filter @nativeoffice/api typecheck
+      - name: Build gateway
+        working-directory: apps/gateway
+        run: go test ./... && go build -o bin/gateway ./cmd/gateway
+      - name: Migrate
+        env:
+          DATABASE_URL: postgres://nativeoffice:nativeoffice@localhost:5432/nativeoffice
+          JWT_SECRET: ci-jwt-secret-32-characters!!!
+          JWT_REFRESH_SECRET: ci-refresh-secret-32-chars!!!!
+          MASTER_KEY: ci-master-key-32-characters-!!!!
+        run: pnpm --filter @nativeoffice/api db:migrate

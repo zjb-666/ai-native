@@ -1,0 +1,22 @@
+{
+  "name": "@nativeoffice/plugin-hermes",
+  "version": "0.1.0",
+  "type": "module",
+  "bin": {
+    "nativeoffice-hermes-bridge": "./dist/bridge.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/bridge.ts"
+  },
+  "dependencies": {
+    "@nativeoffice/protocol": "workspace:*",
+    "ws": "^8.18.2"
+  },
+  "devDependencies": {
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "@types/node": "^22.15.30"
+  }
+}

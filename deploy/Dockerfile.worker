@@ -1,0 +1,20 @@
+FROM node:22-alpine AS build
+WORKDIR /app
+RUN corepack enable
+COPY package.json pnpm-workspace.yaml pnpm-lock.yaml* turbo.json tsconfig.base.json ./
+COPY packages ./packages
+COPY apps/workers ./apps/workers
+COPY apps/api ./apps/api
+RUN pnpm install --frozen-lockfile || pnpm install
+RUN pnpm --filter @nativeoffice/protocol build \
+ && pnpm --filter @nativeoffice/shared build \
+ && pnpm --filter @nativeoffice/config build \
+ && pnpm --filter @nativeoffice/worker-automation build \
+ && pnpm --filter @nativeoffice/worker-scheduler build \
+ && pnpm --filter @nativeoffice/worker-jobs build
+
+FROM node:22-alpine
+WORKDIR /app
+ENV NODE_ENV=production
+COPY --from=build /app /app
+CMD ["node", "apps/workers/jobs/dist/index.js"]

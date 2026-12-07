@@ -1,0 +1,9 @@
+FROM golang:1.22-alpine AS build
+WORKDIR /src
+COPY apps/gateway ./
+RUN go mod download && CGO_ENABLED=0 go build -o /gateway ./cmd/gateway
+
+FROM alpine:3.20
+COPY --from=build /gateway /usr/local/bin/gateway
+EXPOSE 8090
+CMD ["gateway"]

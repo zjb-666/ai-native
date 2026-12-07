@@ -1,0 +1,23 @@
+{
+  "name": "@nativeoffice/plugin-cursor",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx src/bridge.ts",
+    "login": "tsx src/login.ts",
+    "start": "node dist/bridge.js"
+  },
+  "dependencies": {
+    "@cursor/sdk": "^1.5.3",
+    "@nativeoffice/protocol": "workspace:*",
+    "ws": "^8.18.2",
+    "zod": "^3.25.76"
+  },
+  "devDependencies": {
+    "@types/node": "^22.15.30",
+    "@types/ws": "^8.18.1",
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3"
+  }
+}

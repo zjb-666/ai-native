@@ -1,0 +1,32 @@
+{
+  "name": "nativeoffice",
+  "private": true,
+  "version": "0.1.0",
+  "description": "NativeOffice — 人担责，Agent 干活（协作台 + 产研空间）",
+  "packageManager": "pnpm@10.33.0",
+  "scripts": {
+    "build": "turbo run build",
+    "dev": "turbo run dev --parallel",
+    "lint": "turbo run lint",
+    "test": "turbo run test",
+    "typecheck": "turbo run typecheck",
+    "db:generate": "pnpm --filter @nativeoffice/api db:generate",
+    "db:migrate": "pnpm --filter @nativeoffice/api db:migrate",
+    "deps": "powershell -File scripts/start-deps.ps1",
+    "pg:embedded": "node scripts/boot-embedded-pg.mjs",
+    "smoke": "node scripts/smoke.mjs",
+    "smoke:e2e": "node scripts/smoke-e2e.mjs"
+  },
+  "devDependencies": {
+    "embedded-postgres": "19.0.0-beta.20",
+    "turbo": "^2.5.4",
+    "typescript": "^5.8.3"
+  },
+  "pnpm": {
+    "onlyBuiltDependencies": [
+      "argon2",
+      "esbuild",
+      "@embedded-postgres/windows-x64"
+    ]
+  }
+}

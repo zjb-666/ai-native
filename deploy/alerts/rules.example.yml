@@ -1,0 +1,14 @@
+groups:
+  - name: nativeoffice-slo
+    rules:
+      - alert: MessageDeliveryLatencyHigh
+        expr: histogram_quantile(0.99, rate(no_message_delivery_seconds_bucket[5m])) > 2
+        for: 10m
+      - alert: ApprovalTimeoutRateHigh
+        expr: rate(no_approvals_expired_total[15m]) > 0.2
+      - alert: AgentOutboxDepthHigh
+        expr: no_agent_outbox_depth > 100
+      - alert: AutomationFailureHigh
+        expr: rate(no_automation_failures_total[10m]) > 0.1
+      - alert: MailOutboundFailing
+        expr: rate(no_mail_failed_total[15m]) > 0

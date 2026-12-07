@@ -1,0 +1,24 @@
+{
+  "name": "@nativeoffice/worker-jobs",
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "dev": "tsx watch src/index.ts",
+    "start": "node dist/index.js"
+  },
+  "dependencies": {
+    "@nativeoffice/config": "workspace:*",
+    "nats": "^2.29.3",
+    "pg": "^8.16.0",
+    "nodemailer": "^7.0.3",
+    "redis": "^5.5.6"
+  },
+  "devDependencies": {
+    "tsx": "^4.20.3",
+    "typescript": "^5.8.3",
+    "@types/node": "^22.15.30",
+    "@types/nodemailer": "^6.4.17",
+    "@types/pg": "^8.15.4"
+  }
+}
